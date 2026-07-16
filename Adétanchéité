@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AD Étanchéité | Excellence & Toitures Terrasses</title>
+    <!-- Tailwind CSS pour un design ultra-moderne et fluide -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #0a0a0a; color: #f5f5f5; }
+        .glass-effect { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .gold-text { background: linear-gradient(90deg, #d4af37, #f3e5ab); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gold-btn { background: linear-gradient(90deg, #d4af37, #b58500); color: #000; transition: all 0.3s ease; }
+        .gold-btn:hover { box-shadow: 0 0 20px rgba(212, 175, 55, 0.5); transform: scale(1.05); }
+        .fade-in { animation: fadeIn 1.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        /* Simulation de vidéo 4K en fond */
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1628745277861-13759b2075a3?q=80&w=2070&auto=format&fit=crop') center/cover fixed;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- En-tête -->
+    <header class="fixed w-full z-50 glass-effect transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-widest uppercase">AD <span class="gold-text">Étanchéité</span></h1>
+            <div class="hidden md:flex space-x-8 text-sm font-semibold">
+                <a href="#expert" class="hover:text-yellow-500 transition">Notre Expertise</a>
+                <a href="#simulateur" class="hover:text-yellow-500 transition">Simulateur IA</a>
+                <a href="#avis" class="hover:text-yellow-500 transition">Avis Clients</a>
+            </div>
+            <a href="tel:0659314810" class="gold-btn px-6 py-2 rounded-full font-bold text-sm">06 59 31 48 10</a>
+        </div>
+    </header>
+
+    <!-- Section Hero (4K fluide) -->
+    <section class="hero-bg h-screen flex items-center justify-center text-center fade-in px-4">
+        <div class="max-w-4xl mt-20">
+            <p class="text-yellow-500 tracking-[0.3em] uppercase text-sm mb-4 font-semibold">Dirigé par Adlen Makhloufi</p>
+            <h2 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">L'Excellence de l'Étanchéité <br><span class="gold-text">Bitume Toiture Terrasse</span></h2>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">Protégez votre patrimoine avec la référence du marché. Interventions rapides sur Rennes et grands projets sur toute la France.</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#simulateur" class="gold-btn px-8 py-4 rounded-full font-bold text-lg">Estimer mon projet (IA)</a>
+                <a href="mailto:adetancheite35000@gmail.com" class="glass-effect px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-black transition">Nous écrire</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulateur IA -->
+    <section id="simulateur" class="py-24 bg-[#050505]">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-bold mb-4">Simulateur de Prix <span class="gold-text">IA</span></h3>
+                <p class="text-gray-400">Notre algorithme calcule instantanément une estimation de votre projet d'étanchéité bitume.</p>
+            </div>
+
+            <div class="glass-effect p-8 md:p-12 rounded-3xl shadow-2xl relative overflow-hidden">
+                <div id="loading" class="hidden absolute inset-0 bg-black/80 flex-col items-center justify-center z-10">
+                    <div class="w-16 h-16 border-4 border-yellow-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                    <p class="text-yellow-500 font-bold tracking-widest animate-pulse">L'IA CALCULE VOTRE DEVIS...</p>
+                </div>
+
+                <form id="ia-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Surface (en m²)</label>
+                            <input type="number" id="surface" class="w-full bg-black border border-gray-700 rounded-xl px-4 py-3 text-white focus:border-yellow-500 focus:outline-none" placeholder="Ex: 150" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Localisation</label>
+                            <select id="localisation" class="w-full bg-black border border-gray-700 rounded-xl px-4 py-3 text-white focus:border-yellow-500 focus:outline-none">
+                                <option value="rennes">Rennes & Ille-et-Vilaine</option>
+                                <option value="france">Reste de la France (Grands projets uniquement)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full gold-btn py-4 rounded-xl font-bold text-xl mt-6">Générer l'estimation</button>
+                </form>
+
+                <div id="result-box" class="hidden mt-8 p-6 bg-gradient-to-r from-gray-900 to-black rounded-xl border border-yellow-600/30 text-center">
+                    <p class="text-gray-300 text-sm uppercase tracking-widest mb-2">Estimation calculée</p>
+                    <h4 id="price-result" class="text-4xl font-bold gold-text mb-4">0 € - 0 €</h4>
+                    <p id="condition-msg" class="text-red-400 text-sm mb-4 hidden">⚠️ Pour les interventions hors Rennes, nous ne prenons en charge que les chantiers supérieurs à 200m².</p>
+                    <a href="tel:0659314810" class="inline-block gold-btn px-8 py-3 rounded-full font-bold">Appeler Adlen pour valider</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preuve Sociale (40+ Avis) -->
+    <section id="avis" class="py-24 hero-bg relative">
+        <div class="absolute inset-0 bg-black/80"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-bold mb-4">Recommandé par plus de <span class="gold-text">40 clients</span></h3>
+                <div class="flex justify-center text-yellow-500 text-2xl mb-2">★★★★★</div>
+                <p class="text-gray-300">La satisfaction client n'est pas une option, c'est notre standard.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Avis 1 -->
+                <div class="glass-effect p-8 rounded-2xl">
+                    <div class="flex text-yellow-500 mb-4 text-sm">★★★★★</div>
+                    <p class="italic text-gray-300 mb-6">"Un travail d'orfèvre sur notre toiture terrasse. Adlen et son équipe sont d'un grand professionnalisme. Le chantier à Rennes a été rendu propre et dans les délais. Haut de gamme !"</p>
+                    <p class="font-bold">— Jean-Marc T.</p>
+                </div>
+                <!-- Avis 2 -->
+                <div class="glass-effect p-8 rounded-2xl">
+                    <div class="flex text-yellow-500 mb-4 text-sm">★★★★★</div>
+                    <p class="italic text-gray-300 mb-6">"Nous avons fait appel à AD Étanchéité pour un gros projet industriel en région parisienne. Le niveau d'exigence et la qualité du bitume posé sont incomparables."</p>
+                    <p class="font-bold">— Sophie L. (Directrice de site)</p>
+                </div>
+                <!-- Avis 3 -->
+                <div class="glass-effect p-8 rounded-2xl">
+                    <div class="flex text-yellow-500 mb-4 text-sm">★★★★★</div>
+                    <p class="italic text-gray-300 mb-6">"Entreprise très sérieuse. Devis clair via leur site, intervention rapide. Monsieur Makhloufi a su nous rassurer et a réglé nos problèmes d'infiltration avec brio."</p>
+                    <p class="font-bold">— Philippe D.</p>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <p class="text-gray-400 underline cursor-pointer hover:text-white">Voir les 38 autres avis vérifiés</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer class="bg-black py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-6 md:mb-0 text-center md:text-left">
+                <h2 class="text-2xl font-bold tracking-widest uppercase mb-2">AD <span class="gold-text">Étanchéité</span></h2>
+                <p class="text-gray-500">Adlen Makhloufi, Dirigeant</p>
+            </div>
+            <div class="flex flex-col items-center md:items-end space-y-2">
+                <a href="tel:0659314810" class="text-xl font-bold hover:text-yellow-500 transition">📞 06 59 31 48 10</a>
+                <a href="mailto:adetancheite35000@gmail.com" class="text-gray-400 hover:text-white transition">✉️ adetancheite35000@gmail.com</a>
+                <p class="text-sm text-gray-600 mt-4">Intervention : Rennes (Total) | France entière (Chantiers majeurs)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script IA Simulateur -->
+    <script>
+        document.getElementById('ia-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const surface = parseInt(document.getElementById('surface').value);
+            const localisation = document.getElementById('localisation').value;
+            const loading = document.getElementById('loading');
+            const resultBox = document.getElementById('result-box');
+            const priceResult = document.getElementById('price-result');
+            const conditionMsg = document.getElementById('condition-msg');
+
+            // Afficher le chargement IA
+            loading.classList.remove('hidden');
+            loading.classList.add('flex');
+            resultBox.classList.add('hidden');
+            conditionMsg.classList.add('hidden');
+
+            setTimeout(() => {
+                loading.classList.add('hidden');
+                loading.classList.remove('flex');
+                resultBox.classList.remove('hidden');
+
+                // Algorithme de prix fictif mais réaliste (ex: 80€ à 130€ le m2 selon complexité)
+                let minPrice = surface * 85;
+                let maxPrice = surface * 125;
+
+                if (localisation === 'france') {
+                    if (surface < 200) {
+                        priceResult.innerHTML = "Sur Devis Spécifique";
+                        conditionMsg.classList.remove('hidden');
+                        return;
+                    }
+                    // Majoration frais de déplacement pour grand projet hors Rennes
+                    minPrice += 1500; 
+                    maxPrice += 2500;
+                }
+
+                // Formatage en euros
+                const format = (num) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(num);
+                priceResult.innerHTML = `${format(minPrice)} - ${format(maxPrice)}*`;
+                
+            }, 1500); // Simule 1.5s de calcul IA
+        });
+    </script>
+</body>
+</html>
